@@ -21,7 +21,7 @@ TF/     — теоретическая информатика: исходник�
 | 7  | Табулирование циклом `while`, цикл с предусловием | [1](Prog/Lab%20N7/Lab_7_1.pdf), [2](Prog/Lab%20N7/lab_7_2.pdf) | [lab_7_1.py](Prog/Lab%20N7/lab_7_1.py), [lab_7_2.py](Prog/Lab%20N7/lab_7_2.py) | [7_1.py](Prog/Lab%20N7/7_1.py), [7_2.py](Prog/Lab%20N7/7_2.py) |
 | 8  | Вложенные циклы | [PDF](Prog/Lab%20N8/Lab_8.pdf) | [lab_8.py](Prog/Lab%20N8/lab_8.py) | [8.py](Prog/Lab%20N8/8.py) |
 | 9  | Списки, одномерные массивы | [PDF](Prog/Lab%20N9/Lab_9.pdf) | [lab_9.py](Prog/Lab%20N9/lab_9.py) | [9.py](Prog/Lab%20N9/9.py) |
-| 10 | Двумерные массивы, матрицы | [PDF](Prog/Lab%20N10/Lab_10.pdf) | [lab_10.py](Prog/Lab%20N10/lab_10.py) | [10.py](Prog/Lab%20N10/10.py) |
+| 10 | Двумерные массивы, матрицы | [PDF](Prog/Lab%20N10/Lab_10.pdf) | [lab_10.py](Prog/Lab%20N10/lab_10.py) | [10.py](Prog/Lab%20N10/10.py), [10_numpy.py](Prog/Lab%20N10/10_numpy.py) |
 | 11 | Кортежи | [1](Prog/Lab%20N11/Lab_11_1.pdf), [2](Prog/Lab%20N11/Lab_11_2.pdf), [3](Prog/Lab%20N11/Lab_11_3.pdf) | [lab_11_1.py](Prog/Lab%20N11/lab_11_1.py), [lab_11_2.py](Prog/Lab%20N11/lab_11_2.py), [lab_11_3.py](Prog/Lab%20N11/lab_11_3.py) | — |
 | 12 | Подпрограммы на примере работы с матрицами | [PDF](Prog/Lab%20N12/Lab_12.pdf) | [lab_12.py](Prog/Lab%20N12/lab_12.py) | — |
 | 13 | Множества | [PDF](Prog/Lab%20N13/Lab_13.pdf) | [lab_13.py](Prog/Lab%20N13/lab_13.py) | — |
