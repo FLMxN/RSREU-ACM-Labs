@@ -15,7 +15,7 @@
 entries = int(input('Количество элементов: '))
 
 d = {}
-for i in range(entries):
+for i in range(1, entries+1):
     key = input(f'Ключ {i}: ')
     value = float(input(f'Значение {i}: '))
     d[key] = value
