@@ -20,8 +20,7 @@ for i in range(1, entries+1):
     value = float(input(f'Значение {i}: '))
     d[key] = value
 
-if d:
-    max_key = max(d, key=d.get)
-    del d[max_key]
+max_key = max(d, key=d.get)
+del d[max_key]
 
 print(d)

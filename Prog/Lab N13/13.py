@@ -26,17 +26,17 @@ for i in words.strip():
         if word == "":
             word += i
         else:
-            word_array.append(word)
+            word_array.append(word.lower())
             word = ""
     else:
         word += i
 if word != "":
-    word_array.append(word)
+    word_array.append(word.lower())
 
 for l in latin_vowels:
     cnt = 0
     for w in word_array:
-        if l in w:
+        if l.lower() in w:
             cnt += 1
     if cnt <= 1:
         ans_vowels.add(l)
