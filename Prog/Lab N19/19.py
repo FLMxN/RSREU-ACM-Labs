@@ -109,12 +109,10 @@ def read_file_history():
 def save_file_history():
     """Запись результата в файл с историей вычислений"""
     try:
-        if not os.path.exists(storage_path):
-            f = open(storage_path, "w", encoding='utf-8')
-            f.close()
+        letter = label_text['text'] + '\n    ' + label_root['text'] + '\n'
         with open(storage_path, 'a', encoding='utf-8') as f:
-            letter = label_text['text'] + '\n    ' + label_root['text'] + '\n'
-            f.writelines(letter)
+            f.write(letter)
+        read_file_history()
     except OSError:
         mb.showerror('Ошибка!', 'Не удалось записать файл с историей!')
 
@@ -138,11 +136,16 @@ def popup(event):
 
 
 def history_clear():
-    """Очистка многострочного текстового поля"""
+    """Очистка многострочного текстового поля и файла истории"""
     answer = mb.askyesno(title="Подтверждение действия",
                          message="Очистить историю?")
-    if answer == True:
+    if answer:
         text.delete(1.0, tk.END)
+        try:
+            with open(storage_path, 'w', encoding='utf-8'):
+                pass
+        except OSError:
+            mb.showerror('Ошибка!', 'Не удалось очистить файл с историей!')
 
 
 def data_clear():
@@ -195,7 +198,7 @@ def figure_solution(values):
 
 root = tk.Tk()
 root.title("Периметр фигуры")
-root.geometry('500x400')
+root.geometry('1000x800')
 root.resizable(False, False)
 
 mainmenu = tk.Menu(root)
@@ -290,4 +293,6 @@ popupmenu.add_command(label="Очистить", command=history_clear)
 popupmenu.add_command(label="Показать историю", command=read_file_history)
 text.bind('<Button-3>', popup)
 radiobutton_change()
+if os.path.exists(storage_path):
+    read_file_history()
 root.mainloop()

@@ -90,18 +90,14 @@ def draw_truck() -> None:
     wheel(108, 0, 28)
 
 
-def main() -> None:
-    screen = turtle.Screen()
-    screen.title('Лабораторная работа 18 - грузовик')
-    screen.setup(700, 460)
-    screen.bgcolor(WHITE)
+screen = turtle.Screen()
+screen.title('Лабораторная работа 18 - грузовик')
+screen.setup(700, 460)
+screen.bgcolor(WHITE)
 
-    draw_truck()
+draw_truck()
 
-    turtle.hideturtle()
-    screen.exitonclick()
-    turtle.done()
+turtle.hideturtle()
+screen.exitonclick()
+turtle.done()
 
-
-if __name__ == '__main__':
-    main()
