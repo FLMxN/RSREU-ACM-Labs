@@ -3,7 +3,9 @@
 # Программист: Машталеров Я.О., группа 643
 # Принял: асс. Соколов Е.А., доц. Дмитриева Т.А.
 # Дата: 07.12.2026
-# Задание 13. Стилизованное изображение грузового автомобиля
+# Вариант 13:
+# Изобразить стилизованный грузовой автомобиль
+
 # Переменные:
 #   size - коэффициент масштаба рисунка
 #   points - список вершин многоугольника
@@ -17,14 +19,13 @@ import turtle
 BLACK = 'black'
 WHITE = 'white'
 
-# Масштаб: все размеры ниже заданы в "условных" единицах
 size = 1.4
 
 
 def jump(x: float, y: float) -> None:
     """Перемещает черепашку в точку (x, y) без рисования линии."""
     turtle.penup()
-    turtle.goto(x * size, y * size)
+    turtle.goto(x * size + 100, y * size - 100)
     turtle.pendown()
 
 
@@ -35,8 +36,8 @@ def polygon(points: list, fill: str = BLACK) -> None:
     turtle.fillcolor(fill)
     turtle.begin_fill()
     for x, y in points[1:]:
-        turtle.goto(x * size, y * size)
-    turtle.goto(points[0][0] * size, points[0][1] * size)
+        turtle.goto(x * size + 100, y * size - 100)
+    turtle.goto(points[0][0] * size + 100, points[0][1] * size - 100)
     turtle.end_fill()
 
 
@@ -59,7 +60,7 @@ def line(x1: float, y1: float, x2: float, y2: float, fill: str = BLACK) -> None:
     """Отрезок прямой из точки (x1, y1) в точку (x2, y2)."""
     jump(x1, y1)
     turtle.pencolor(fill)
-    turtle.goto(x2 * size, y2 * size)
+    turtle.goto(x2 * size + 100, y2 * size - 100)
 
 
 def wheel(x: float, y: float, r: float) -> None:
@@ -73,24 +74,18 @@ def draw_truck() -> None:
     turtle.speed(0)
     turtle.pensize(3)
 
-    # Кузов (грузовой отсек)
     rectangle(-5, 33, 170, 122, BLACK)
 
-    # Кабина со скошенной передней частью
     polygon([(-155, 28), (-155, 90), (-128, 125), (-5, 125), (-5, 28)], BLACK)
 
-    # Стекло кабины
     polygon([(-142, 90), (-125, 112), (-62, 112), (-62, 90)], WHITE)
 
-    # Рама автомобиля
     turtle.pensize(5)
     line(-155, 33, 165, 33)
 
-    # Передний бампер (перед кабиной, не задевает колесо)
     turtle.pensize(3)
     rectangle(-171, 14, 24, 14, BLACK)
 
-    # Колёса
     wheel(-120, 0, 28)
     wheel(108, 0, 28)
 
@@ -104,7 +99,8 @@ def main() -> None:
     draw_truck()
 
     turtle.hideturtle()
-    screen.exitonclick()    # окно закрывается по щелчку мыши
+    screen.exitonclick()
+    turtle.done()
 
 
 if __name__ == '__main__':

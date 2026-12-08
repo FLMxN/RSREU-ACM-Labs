@@ -3,7 +3,7 @@
 # Программист: Машталеров Я.О., группа 643
 # Принял: асс. Соколов Е.А., доц. Дмитриева Т.А.
 # Дата: 07.12.2026
-# Вариант 6. Вычисление периметра (длины окружности) фигуры
+# Вариант 6
 # Переменные:
 #   storage_path - путь к файлу с историей вычислений
 #   rb_var - номер выбранной фигуры (0 - четырёхугольник, 1 - треугольник,
@@ -20,17 +20,10 @@ import tkinter as tk
 import tkinter.ttk as ttk
 from math import pi
 from tkinter import messagebox as mb
+from PIL import Image, ImageTk
 
-try:
-    from PIL import Image, ImageTk  # модуль для показа фотографии автора
-    PIL_AVAILABLE = True
-except ImportError:
-    PIL_AVAILABLE = False
-
-# Путь к файлу с историей вычислений
 storage_path = os.path.join(tempfile.gettempdir(), 'historyComputing.txt')
 
-# Описание фигур: какие поля нужны и как подписать результат
 figures = {
     0: {'name': 'четырёхугольник',
         'fields': ('a', 'b', 'c', 'd'),
@@ -61,15 +54,13 @@ def program_description():
 
 def load_author_photo():
     """Загружает фотографию автора author.jpg (author.png) рядом со скриптом"""
-    if not PIL_AVAILABLE:
-        return None
     folder = os.path.dirname(os.path.abspath(__file__))
     for name in ('author.jpg', 'author.png'):
         path = os.path.join(folder, name)
         if os.path.exists(path):
             try:
                 image = Image.open(path)
-                image.thumbnail((260, 300))  # уменьшаем с сохранением пропорций
+                image.thumbnail((260, 300))
                 return ImageTk.PhotoImage(image)
             except OSError:
                 return None
@@ -85,10 +76,9 @@ def about_show():
     photo = load_author_photo()
     if photo is not None:
         label_image = tk.Label(about, image=photo)
-        label_image.image = photo  # сохраняем ссылку на изображение
+        label_image.image = photo
         label_image.pack()
     else:
-        # Если фотографии нет - рисуем условный портрет на холсте
         canvas = tk.Canvas(about, width=240, height=240,
                            bg='#e8e8e8', highlightthickness=0)
         canvas.create_oval(85, 45, 155, 115, fill='#333333')    # голова
@@ -97,9 +87,8 @@ def about_show():
 
     tk.Label(about, text='Машталеров Я.О., группа 643').pack(pady=6)
 
-    # Делаем дочернее окно модальным
-    about.grab_set()        # перехват событий, происходящих в приложении
-    about.focus_set()       # захват и удержание фокуса
+    about.grab_set()
+    about.focus_set()
     about.wait_window()
 
 
@@ -204,17 +193,14 @@ def figure_solution(values):
         figures[rb_var.get()]['caption'], result)
 
 
-# Настройка окна
 root = tk.Tk()
 root.title("Периметр фигуры")
 root.geometry('500x400')
 root.resizable(False, False)
 
-# Настройка главного меню
 mainmenu = tk.Menu(root)
 root.config(menu=mainmenu)
 
-# Создание выпадающего списка Файл
 filemenu = tk.Menu(mainmenu, tearoff=0)
 filemenu.add_command(label="Открыть...", command=read_file_history)
 filemenu.add_separator()
@@ -224,11 +210,9 @@ helpmenu = tk.Menu(mainmenu, tearoff=0)
 helpmenu.add_command(label="О программе", command=program_description)
 helpmenu.add_command(label="Об авторе", command=about_show)
 
-# Добавление выпадающих списков в главное меню
 mainmenu.add_cascade(label="Файл", menu=filemenu)
 mainmenu.add_cascade(label="Справка", menu=helpmenu)
 
-# Создание вкладок
 nb = ttk.Notebook(root)
 nb.pack(fill='both', expand='yes')
 
@@ -238,7 +222,6 @@ frame2 = tk.Frame(root)
 nb.add(frame1, text='Вычисление периметра')
 nb.add(frame2, text='История вычислений')
 
-# Размещение элементов на вкладке "Вычисление периметра"
 frame_koef = tk.LabelFrame(frame1, text="Размеры фигуры:")
 frame_koef.grid(row=0, column=0, columnspan=2, padx=15, pady=5)
 
@@ -251,7 +234,6 @@ frame_result.grid(row=1, column=0, columnspan=2, padx=5, pady=5, sticky='n')
 frame_button = tk.Frame(frame1)
 frame_button.grid(row=1, column=2, padx=5, pady=5, sticky='n')
 
-# Поля ввода для сторон четырёхугольника и радиуса окружности
 fields = {}
 row = 0
 for key, caption in (('a', 'Сторона 1 = '), ('b', 'Сторона 2 = '),
@@ -297,21 +279,15 @@ button_save = tk.Button(frame_button, state='disabled', width=12,
                         text="Сохранить", command=save_file_history)
 button_save.grid(row=2, column=0, padx=5, pady=2)
 
-# Размещение элементов на вкладке "История вычислений"
-# Многострочное поле с полосой прокрутки
 text = tk.Text(frame2, wrap=tk.WORD)
 scroll = tk.Scrollbar(frame2, command=text.yview)
 scroll.pack(side=tk.RIGHT, fill=tk.Y)
 text.config(yscrollcommand=scroll.set)
 text.pack(side=tk.LEFT, fill='both', expand=True)
 
-# Контекстное меню
 popupmenu = tk.Menu(tearoff=0)
 popupmenu.add_command(label="Очистить", command=history_clear)
 popupmenu.add_command(label="Показать историю", command=read_file_history)
 text.bind('<Button-3>', popup)
-
-# Показываем поля, соответствующие выбранной по умолчанию фигуре
 radiobutton_change()
-
 root.mainloop()
