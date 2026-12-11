@@ -12,21 +12,21 @@
 
 import numpy as np
 
-n, m = 2, int(input())
+n, m = 2, int(input("Введите количество столбцов матриц: "))
 
-print("Введите матрицу A:")
+print(f"Введите строки матрицы A по {m} элементов:")
 a = np.array([np.fromstring(input(), dtype=int, sep=' ') for i in range(n)])
 
-print("Введите матрицу B:")
+print(f"Введите строки матрицы B по {m} элементов:")
 b = np.array([np.fromstring(input(), dtype=int, sep=' ') for i in range(n)])
 
 amini = int(np.argmin(a)) % m
 bmini = int(np.argmin(b)) % m
 a[:, amini], b[:, bmini] = b[:, bmini].copy(), a[:, amini].copy()
 
-print("Матрица A:")
+print(f"Матрица A:")
 for row in a:
     print(*row)
-print("Матрица B:")
+print(f"Матрица B:")
 for row in b:
     print(*row)
